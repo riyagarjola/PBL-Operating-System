@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CPU Usage</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>CPU Usage</h1>
+        <div class="main-grid">
+            <div class="card control-card">
+                <h2>Control</h2>
+                <label><input type="checkbox" id="enable-alert" checked> Enable Alert >80%</label>
+                <label><input type="checkbox" id="enable-autokill" checked> Enable Auto-Kill >90%</label>
+                <button id="start-simulation">Start Simulation</button>
+                <button id="stop-simulation">Stop Simulation</button>
+            </div>
+            
+            <div class="card usage-graph-card">
+                <h2>CPU Usage Graph</h2>
+                <canvas id="usage-canvas" width="600" height="300"></canvas>
+                <p id="current-utilization"></p>
+            </div>
+            
+            <div class="card pie-card">
+                <h2>CPU Utilization Pie</h2>
+                <canvas id="util-pie-canvas" width="200" height="200"></canvas>
+            </div>
+            
+            <div class="card process-list-card">
+                <h2>Current Processes</h2>
+                <ul id="process-list"></ul>
+            </div>
+            
+            <div class="card log-card">
+                <h2>Log</h2>
+                <textarea id="log-text" rows="10" cols="50" readonly></textarea>
+            </div>
+        </div>
+    </div>
+    <script src="js/helpers.js" type="module"></script>
+    <script src="js/usage.js" type="module"></script>
+</body>
+</html>

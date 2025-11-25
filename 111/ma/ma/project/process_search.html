@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Process Search</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Process Search</h1>
+        <div class="main-grid">
+            <div class="card search-card">
+                <h2>Search & Filter</h2>
+                <input type="text" id="search-input" placeholder="Search by name or PID">
+                <select id="status-filter">
+                    <option value="all">All</option>
+                    <option value="new">New</option>
+                    <option value="ready">Ready</option>
+                    <option value="running">Running</option>
+                    <option value="terminated">Terminated</option>
+                </select>
+                <button id="search-button">Search</button>
+                <h2>Delete Process</h2>
+                <input type="text" id="delete-input" placeholder="Enter name or PID to delete">
+                <button id="delete-button">Delete</button>
+            </div>
+            
+            <div class="card result-list-card">
+                <h2>Results</h2>
+                <ul id="result-list"></ul>
+            </div>
+        </div>
+    </div>
+    <script src="js/helpers.js" type="module"></script>
+    <script src="js/search.js" type="module"></script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memory Allocation </title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Memory Allocator</h1>
+        <div class="main-grid">
+            <div class="canvas-container">
+                <canvas id="memory-canvas" width="200" height="400"></canvas>
+            </div>
+            
+            <div class="card current-process-card">
+                <h2>Current Processes</h2>
+                <ul id="current-process-list"></ul>
+            </div>
+            
+            <div class="card process-input-card">
+                <h2>Process Input</h2>
+                <label>Name:</label>
+                <input type="text" id="entry-process-name" placeholder="e.g., P1">
+                <label>Memory Size (Kb):</label>
+                <input type="text" id="entry-memory-size" placeholder="e.g., 23">
+                <label>Burst Time:</label>
+                <input type="text" id="entry-burst-time" placeholder="e.g., 10">
+                <label>Priority:</label>
+                <input type="text" id="entry-priority" placeholder="e.g., 2">
+                <label>Arrival Time:</label>
+                <input type="text" id="entry-arrival-time" placeholder="e.g., 0">
+                <button id="push-button">Push</button>
+            </div>
+            
+            <div class="card task-list-card">
+                <h2>Task List</h2>
+                <ul id="task-list"></ul>
+            </div>
+            
+            <div class="card cpu-buffer-card">
+                <h2>CPU Buffer</h2>
+                <canvas id="cpu-buffer-canvas" width="150" height="150"></canvas>
+                <p id="cpu-utilization">Utilization: 0%</p>
+            </div>
+            
+            <div class="card control-card">
+                <h2>Control</h2>
+                <select id="algorithm-select">
+                    <option value="First Fit">First Fit</option>
+                    <option value="Best Fit">Best Fit</option>
+                    <option value="Worst Fit">Worst Fit</option>
+                </select>
+                <button id="allocate-button">Allocate</button>
+                <button onclick="window.location.href='cpu_usage.html'">Show CPU Usage</button>
+            </div>
+            
+            <div class="card config-card">
+                <h2>Memory Configuration</h2>
+                <label>Memory Size:</label>
+                <input type="text" id="memory-size-var" placeholder="e.g., 280">
+                <label>Partition Sizes:</label>
+                <input type="text" id="partition-var" placeholder="e.g., 100 140 40">
+                <button id="update-button">Update</button>
+                <button id="demo-button">Demo</button>
+                <button id="reset-button">Reset</button>
+            </div>
+            
+            <div class="card frag-card">
+                <div class="frag-section">
+                    <h3>Internal Fragmentation</h3>
+                    <canvas id="internal-frag-canvas" width="150" height="150"></canvas>
+                    <p id="internal-frag-percent"></p>
+                </div>
+                <div class="frag-section">
+                    <h3>External Fragmentation</h3>
+                    <canvas id="external-frag-canvas" width="150" height="150"></canvas>
+                    <p id="external-frag-percent"></p>
+                </div>
+            </div>
+            
+            <div class="card log-card">
+                <h2>Log</h2>
+                <textarea id="log-text" rows="10" cols="50" readonly></textarea>
+            </div>
+        </div>
+    </div>
+    <script src="js/helpers.js" type="module"></script>
+    <script src="js/firstFit.js" type="module"></script>
+    <script src="js/bestFit.js" type="module"></script>
+    <script src="js/worstFit.js" type="module"></script>
+    <script src="js/memory.js" type="module"></script>
+</body>
+</html>

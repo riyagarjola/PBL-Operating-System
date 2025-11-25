@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CPU Scheduling</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>CPU Scheduling </h1>
+        <div class="main-grid">
+            <div class="card control-card">
+                <h2>Control</h2>
+                <select id="algorithm-select">
+                    <option value="FCFS">FCFS</option>
+                    <option value="SJF">SJF</option>
+                    <option value="Round Robin">Round Robin</option>
+                    <option value="Priority">Priority</option>
+                </select>
+                <label>Quantum (for RR):</label>
+                <input type="text" id="quantum-var" placeholder="e.g., 2">
+                <button id="demo-button">Demo</button>
+                <button id="start-simulation">Run Scheduling</button>
+                <button id="enable-notifications">Enable Notifications</button>
+            </div>
+            
+            <div class="card gantt-card">
+                <h2>Gantt Chart</h2>
+                <canvas id="gantt-canvas" width="600" height="100"></canvas>
+                <p id="gantt-text"></p>
+            </div>
+            
+            <div class="card table-card">
+                <h2>Process Table</h2>
+                <table id="cpu-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>PID</th>
+                            <th>AT</th>
+                            <th>BT</th>
+                            <th>Priority</th>
+                            <th>CT</th>
+                            <th>TAT</th>
+                            <th>WT</th>
+                            <th>RT</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+                <p id="averages"></p>
+                <p id="throughput"></p>
+                <p id="utilization"></p>
+            </div>
+            
+            <div class="card log-card">
+                <h2>Log</h2>
+                <textarea id="log-text" rows="10" cols="50" readonly></textarea>
+            </div>
+        </div>
+    </div>
+    <script src="js/helpers.js" type="module"></script>
+    <script src="js/cpu.js" type="module"></script>
+</body>
+</html>
